@@ -77,9 +77,9 @@ function TimelineChart({ dataset, systemKey, metricKey, activeHour, color, label
         </defs>
         
         {/* Y Axis grid lines */}
-        <line x1={paddingLeft} y1={paddingTop} x2={width - paddingRight} y2={paddingTop} stroke="rgba(255,255,255,0.03)" strokeDasharray="3" />
-        <line x1={paddingLeft} y1={(paddingTop + height - paddingBottom)/2} x2={width - paddingRight} y2={(paddingTop + height - paddingBottom)/2} stroke="rgba(255,255,255,0.03)" strokeDasharray="3" />
-        <line x1={paddingLeft} y1={height - paddingBottom} x2={width - paddingRight} y2={height - paddingBottom} stroke="rgba(255,255,255,0.08)" />
+        <line x1={paddingLeft} y1={paddingTop} x2={width - paddingRight} y2={paddingTop} stroke="rgba(15, 23, 42, 0.08)" strokeDasharray="3" />
+        <line x1={paddingLeft} y1={(paddingTop + height - paddingBottom)/2} x2={width - paddingRight} y2={(paddingTop + height - paddingBottom)/2} stroke="rgba(15, 23, 42, 0.08)" strokeDasharray="3" />
+        <line x1={paddingLeft} y1={height - paddingBottom} x2={width - paddingRight} y2={height - paddingBottom} stroke="rgba(15, 23, 42, 0.15)" />
 
         {/* X Axis labels */}
         {points.filter((_, i) => i % Math.max(1, Math.round(points.length / 5)) === 0 || i === points.length - 1).map((pt, i) => (
@@ -106,7 +106,7 @@ function TimelineChart({ dataset, systemKey, metricKey, activeHour, color, label
             y1={paddingTop} 
             x2={activePt.x} 
             y2={height - paddingBottom} 
-            stroke="rgba(255,255,255,0.2)" 
+            stroke="rgba(15, 23, 42, 0.25)" 
             strokeDasharray="3" 
             strokeWidth="1.5"
           />
@@ -460,9 +460,9 @@ export default function App() {
         <div className="login-card">
           <div className="login-logo-wrapper">
             <div className="login-logo-icon">
-              <Zap size={20} color="#07090d" strokeWidth={3} />
+              <Zap size={20} color="#ffffff" strokeWidth={3} />
             </div>
-            <span className="login-logo-text">Simple Energy</span>
+            <span className="login-logo-text">EV Testing Dashboard</span>
           </div>
           
           <form onSubmit={handleLogin} className="login-form">
@@ -588,9 +588,9 @@ export default function App() {
           <div className="header-left" onClick={() => setView('dashboard')}>
             <div className="logo-container" style={{ cursor: 'pointer' }}>
               <div className="logo-icon">
-                <Zap size={18} color="#07090d" strokeWidth={3} />
+                <Zap size={18} color="#ffffff" strokeWidth={3} />
               </div>
-              <span className="logo-text">Simple Energy</span>
+              <span className="logo-text">EV Testing Dashboard</span>
             </div>
           </div>
 
@@ -731,7 +731,7 @@ export default function App() {
             {/* Top Subtitle / Company Logo */}
             <div className="portal-logo-center">
               <span className="portal-logo-thunder">⚡</span>
-              <span className="portal-logo-text">SIMPLE ENERGY PVT. LTD.</span>
+              <span className="portal-logo-text">EV TESTING DASHBOARD</span>
             </div>
 
             {/* Main Portal Title */}
@@ -747,27 +747,27 @@ export default function App() {
             {/* Grid of Cards */}
             <div className="portal-grid">
               {/* Card 1: Camdrum */}
-              <div className="portal-card" onClick={() => { setView('camdrum'); setActiveTab('dashboard'); }}>
+              <div className="portal-card portal-card-camdrum" onClick={() => { setView('camdrum'); setActiveTab('dashboard'); }}>
                 <div className="portal-card-icon-wrapper">
-                  <Ruler className="portal-card-icon" size={36} color="#b196ff" />
+                  <Ruler className="portal-card-icon" size={36} color="#7c3aed" />
                 </div>
                 <h2 className="portal-card-title">CAMDRUM</h2>
                 <p className="portal-card-desc">Camera-based telemetry and real-time dashboard analytics</p>
               </div>
 
               {/* Card 2: Mechanical */}
-              <div className="portal-card" onClick={() => setView('mechanical')}>
+              <div className="portal-card portal-card-mechanical" onClick={() => setView('mechanical')}>
                 <div className="portal-card-icon-wrapper">
-                  <Shield className="portal-card-icon" size={36} color="#00f0ff" />
+                  <Shield className="portal-card-icon" size={36} color="#0284c7" />
                 </div>
                 <h2 className="portal-card-title">MECHANICAL</h2>
                 <p className="portal-card-desc">Drive speed, shaft vibration, torque & pressure logs</p>
               </div>
 
               {/* Card 3: ORD */}
-              <div className="portal-card" onClick={() => setView('ord')}>
+              <div className="portal-card portal-card-ord" onClick={() => setView('ord')}>
                 <div className="portal-card-icon-wrapper">
-                  <Dumbbell className="portal-card-icon" size={36} color="#00ff87" />
+                  <Dumbbell className="portal-card-icon" size={36} color="#059669" />
                 </div>
                 <h2 className="portal-card-title">ORD</h2>
                 <p className="portal-card-desc">Dynamometer load, speed, power & coolant flow stats</p>
@@ -810,18 +810,22 @@ export default function App() {
             </div>
 
             {['camdrum', 'mechanical', 'ord'].includes(view) ? (
-              <div className="sub-page-content">
+              <div className={`sub-page-content theme-${view}`}>
                 {/* T&V Dashboard Header */}
                 <div className="tv-header">
                   <div className="tv-title-wrapper">
                     <div className="tv-title-row">
                       <div className="tv-title-icon" style={{
                         background: view === 'camdrum' 
-                          ? 'linear-gradient(135deg, var(--color-accent), #7b00ff)' 
+                          ? 'linear-gradient(135deg, #7c3aed, #4f46e5)' 
                           : (view === 'mechanical' 
-                              ? 'linear-gradient(135deg, #00f0ff, #0072ff)' 
-                              : 'linear-gradient(135deg, #00ff87, #00b050)'),
-                        boxShadow: view === 'ord' ? '0 0 12px rgba(0, 255, 135, 0.25)' : '0 0 12px rgba(0, 240, 255, 0.25)'
+                              ? 'linear-gradient(135deg, #0284c7, #2563eb)' 
+                              : 'linear-gradient(135deg, #059669, #10b981)'),
+                        boxShadow: view === 'camdrum'
+                          ? '0 4px 12px rgba(124, 58, 237, 0.25)'
+                          : (view === 'mechanical'
+                              ? '0 4px 12px rgba(2, 132, 199, 0.25)'
+                              : '0 4px 12px rgba(5, 150, 105, 0.25)')
                       }} />
                       <h1 className="tv-title">{view === 'camdrum' ? 'CAMDRUM' : (view === 'mechanical' ? 'MECHANICAL' : 'ORD')} Details</h1>
                     </div>
@@ -1012,22 +1016,22 @@ export default function App() {
                             <div>
                               <span className="tv-stat-label">TOTAL TESTS</span>
                               <div className="tv-hero-range-value-container" style={{ marginTop: '0.5rem' }}>
-                                <span className="tv-hero-range-num" style={{ fontSize: '4.5rem', color: '#6b7bfb' }}>
+                                <span className="tv-hero-range-num" style={{ fontSize: '4.5rem' }}>
                                   {total}
                                 </span>
                               </div>
                             </div>
 
                             <div className="tv-hero-stats-breakdown" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '1rem', width: '100%' }}>
-                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(0, 255, 135, 0.04)', border: '1px solid rgba(0, 255, 135, 0.1)', padding: '0.5rem 0.75rem', borderRadius: '8px' }}>
+                              <div className="tv-breakdown-box breakdown-passed">
                                 <span style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Passed</span>
                                 <span style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-success)' }}>{passed}</span>
                               </div>
-                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255, 42, 95, 0.04)', border: '1px solid rgba(255, 42, 95, 0.1)', padding: '0.5rem 0.75rem', borderRadius: '8px' }}>
+                              <div className="tv-breakdown-box breakdown-failed">
                                 <span style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Failed</span>
                                 <span style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-danger)' }}>{failed}</span>
                               </div>
-                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255, 191, 0, 0.04)', border: '1px solid rgba(255, 191, 0, 0.1)', padding: '0.5rem 0.75rem', borderRadius: '8px' }}>
+                              <div className="tv-breakdown-box breakdown-hold">
                                 <span style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Hold</span>
                                 <span style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--color-warning)' }}>{held}</span>
                               </div>
@@ -1101,13 +1105,13 @@ export default function App() {
                                   return (
                                     <div className="tv-chart-donut-wrapper">
                                       <svg width="180" height="180" viewBox="0 0 36 36">
-                                        <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(255, 255, 255, 0.05)" strokeWidth="2.5" />
+                                        <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(15, 23, 42, 0.08)" strokeWidth="2.5" />
                                         <circle 
                                           cx="18" 
                                           cy="18" 
                                           r="15.915" 
                                           fill="none" 
-                                          stroke="#00ff87" 
+                                          stroke="#059669" 
                                           strokeWidth="2.5" 
                                           strokeDasharray={`${achPercent} ${100 - achPercent}`}
                                           strokeDashoffset="25"
@@ -1125,7 +1129,7 @@ export default function App() {
                                 return (
                                   <div className="tv-chart-donut-wrapper">
                                     <svg width="180" height="180" viewBox="0 0 36 36">
-                                      <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(255, 255, 255, 0.05)" strokeWidth="2.5" />
+                                      <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(15, 23, 42, 0.08)" strokeWidth="2.5" />
                                       {total > 0 && (
                                         <>
                                           <circle 
@@ -1133,7 +1137,7 @@ export default function App() {
                                             cy="18" 
                                             r="15.915" 
                                             fill="none" 
-                                            stroke="#00ff87" 
+                                            stroke="#059669" 
                                             strokeWidth="2.5" 
                                             strokeDasharray={`${passedPercent} ${100 - passedPercent}`}
                                             strokeDashoffset="25"
@@ -1143,7 +1147,7 @@ export default function App() {
                                             cy="18" 
                                             r="15.915" 
                                             fill="none" 
-                                            stroke="#ff4d4d" 
+                                            stroke="#e11d48" 
                                             strokeWidth="2.5" 
                                             strokeDasharray={`${failedPercent} ${100 - failedPercent}`}
                                             strokeDashoffset={`${25 - passedPercent}`}
@@ -1181,7 +1185,7 @@ export default function App() {
                                           <div className="tv-bar-value">{range}</div>
                                           <div 
                                             className="tv-bar bar-passed" 
-                                            style={{ height: `${Math.min(100, (range / tvTargetRange) * 100)}%`, background: 'linear-gradient(180deg, #00ff87 0%, rgba(0, 255, 135, 0.2) 100%)', boxShadow: '0 0 10px rgba(0, 255, 135, 0.15)' }}
+                                            style={{ height: `${Math.min(100, (range / tvTargetRange) * 100)}%`, background: 'linear-gradient(180deg, #059669 0%, rgba(5, 150, 105, 0.25) 100%)', boxShadow: '0 2px 8px rgba(5, 150, 105, 0.15)' }}
                                           />
                                           <div className="tv-bar-label">Daily Achieve</div>
                                         </div>
@@ -1253,7 +1257,7 @@ export default function App() {
                         /* 7 Statistics Cards Grid */
                         <div className="tv-stats-grid">
                           {/* Box 1: TOTAL TEST */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-blue">
                             <span className="tv-stat-label">TOTAL TEST</span>
                             <span className="tv-stat-num blue">{total}</span>
                             <span className="tv-stat-sub">Logged test entries</span>
@@ -1261,7 +1265,7 @@ export default function App() {
                           </div>
 
                           {/* Box 2: TOTAL PASSED */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-green">
                             <span className="tv-stat-label">TOTAL PASSED</span>
                             <span className="tv-stat-num green">{passed}</span>
                             <span className="tv-stat-sub">Successful validations</span>
@@ -1269,7 +1273,7 @@ export default function App() {
                           </div>
 
                           {/* Box 3: TOTAL FAILED */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-red">
                             <span className="tv-stat-label">TOTAL FAILED</span>
                             <span className="tv-stat-num red">{failed}</span>
                             <span className="tv-stat-sub">Failed validations</span>
@@ -1277,7 +1281,7 @@ export default function App() {
                           </div>
 
                           {/* Box 4: TOTAL HOLD */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-yellow">
                             <span className="tv-stat-label">TOTAL HOLD</span>
                             <span className="tv-stat-num yellow">{held}</span>
                             <span className="tv-stat-sub">Tests currently on hold</span>
@@ -1285,7 +1289,7 @@ export default function App() {
                           </div>
 
                           {/* Box 5: TEST START DATE */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-green">
                             <span className="tv-stat-label">TEST START DATE</span>
                             <span className="tv-stat-num green" style={{ fontSize: getFontSize(testStartDate) }}>
                               {testStartDate}
@@ -1295,7 +1299,7 @@ export default function App() {
                           </div>
 
                           {/* Box 6: TEST END DATE */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-red">
                             <span className="tv-stat-label">TEST END DATE</span>
                             <span className="tv-stat-num red" style={{ fontSize: getFontSize(testEndDate) }}>
                               {testEndDate}
@@ -1305,7 +1309,7 @@ export default function App() {
                           </div>
 
                           {/* Box 7: TEST ENGINEER */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-blue">
                             <span className="tv-stat-label">TEST ENGINEER</span>
                             <span className="tv-stat-num blue" style={{ fontSize: getFontSize(currentEngineer) }}>
                               {currentEngineer}
@@ -1318,7 +1322,7 @@ export default function App() {
                         /* 8 Statistics Cards Grid */
                         <div className="tv-stats-grid">
                           {/* Box 1: TOTAL DAYS */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-blue">
                             <span className="tv-stat-label">TOTAL DAYS</span>
                             <span className="tv-stat-num blue">{total}</span>
                             <span className="tv-stat-sub">Logged test entries</span>
@@ -1326,7 +1330,7 @@ export default function App() {
                           </div>
 
                           {/* Box 2: TEST START DATE */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-green">
                             <span className="tv-stat-label">TEST START DATE</span>
                             <span className="tv-stat-num green" style={{ fontSize: getFontSize(testStartDate) }}>
                               {testStartDate}
@@ -1336,7 +1340,7 @@ export default function App() {
                           </div>
 
                           {/* Box 3: TEST END DATE */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-red">
                             <span className="tv-stat-label">TEST END DATE</span>
                             <span className="tv-stat-num red" style={{ fontSize: getFontSize(testEndDate) }}>
                               {testEndDate}
@@ -1346,7 +1350,7 @@ export default function App() {
                           </div>
 
                           {/* Box 4: TOTAL TEST HOURS */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-purple">
                             <span className="tv-stat-label">TOTAL TEST HOURS</span>
                             <span className="tv-stat-num purple">
                               {totalHours} <span style={{ fontSize: '1rem', fontWeight: '500', color: 'var(--text-secondary)' }}>hrs</span>
@@ -1356,7 +1360,7 @@ export default function App() {
                           </div>
 
                           {/* Box 5: DAILY RANGE */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-purple">
                             <span className="tv-stat-label">DAILY RANGE</span>
                             <span className="tv-stat-num purple">
                               {currentRange} <span style={{ fontSize: '1rem', fontWeight: '500', color: 'var(--text-secondary)' }}>km</span>
@@ -1366,7 +1370,7 @@ export default function App() {
                           </div>
 
                           {/* Box 6: TEST ENGINEER */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-blue">
                             <span className="tv-stat-label">TEST ENGINEER</span>
                             <span className="tv-stat-num blue" style={{ fontSize: getFontSize(currentEngineer) }}>
                               {currentEngineer}
@@ -1377,7 +1381,7 @@ export default function App() {
 
                           {/* Box 7: CURRENT TEST HOURS (for Camdrum) or PASS / FAIL (for others) */}
                           {view === 'camdrum' ? (
-                            <div className="tv-stat-card">
+                            <div className="tv-stat-card card-purple">
                               <span className="tv-stat-label">CURRENT TEST HOURS</span>
                               <span className="tv-stat-num purple" style={{ fontSize: getFontSize(currentTestHours) }}>
                                 {currentTestHours}
@@ -1386,7 +1390,7 @@ export default function App() {
                               <Clock className="tv-stat-watermark" size={48} />
                             </div>
                           ) : (
-                            <div className="tv-stat-card">
+                            <div className={`tv-stat-card card-${decisionColor}`}>
                               <span className="tv-stat-label">PASS / FAIL</span>
                               <span className={`tv-stat-num ${decisionColor}`} style={{ fontSize: getFontSize(currentDecision) }}>
                                 {currentDecision}
@@ -1397,7 +1401,7 @@ export default function App() {
                           )}
 
                           {/* Box 8: REMARKS */}
-                          <div className="tv-stat-card">
+                          <div className="tv-stat-card card-purple">
                             <span className="tv-stat-label">REMARKS</span>
                             <span className="tv-stat-num purple" style={{ fontSize: getFontSize(currentRemarks) }}>
                               {currentRemarks}

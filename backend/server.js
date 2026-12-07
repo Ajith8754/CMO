@@ -791,7 +791,7 @@ app.get('/api/health-sheets', (req, res) => {
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`Simple Energy Backend running on port ${PORT}`);
+    console.log(`EV Testing Dashboard Backend running on port ${PORT}`);
   });
 }
 

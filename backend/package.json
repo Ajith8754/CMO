@@ -1,7 +1,7 @@
 {
   "name": "camdrum-backend",
   "version": "1.0.0",
-  "description": "Backend API for Simple Energy Testing & Validation Dashboard",
+  "description": "Backend API for EV Testing Dashboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -38,7 +38,7 @@ global.fetch = vi.fn((url) => {
 describe('App Component - Login Flow', () => {
   it('renders login screen initially', () => {
     render(<App />);
-    expect(screen.getByText('Simple Energy')).toBeInTheDocument();
+    expect(screen.getByText('EV Testing Dashboard')).toBeInTheDocument();
     expect(screen.getByLabelText(/Username/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Password/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Sign In/i })).toBeInTheDocument();
@@ -70,6 +70,6 @@ describe('App Component - Login Flow', () => {
     fireEvent.click(submitBtn);
 
     // After login, we should see the dashboard loading screen initially or main content
-    expect(await screen.findByText('SIMPLE ENERGY PVT. LTD.', {}, { timeout: 2000 })).toBeInTheDocument();
+    expect(await screen.findByText('EV TESTING DASHBOARD', {}, { timeout: 2000 })).toBeInTheDocument();
   });
 });
